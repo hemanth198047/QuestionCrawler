@@ -23,7 +23,7 @@ public final class AnswerComposer {
 
     /** One quoted piece of the answer and exactly where it comes from. */
     public record Point(String text, String kind, int evidenceRank, String questionId, String answerId, String title,
-                        String section, String sourceUrl, String sectionUrl, double match) {}
+                        String section, String sourceUrl, String sectionUrl, double match, String source) {}
 
     /** A passage to choose from: its evidence and its full text (the evidence passage may be trimmed). */
     public record Candidate(Evidence evidence, String fullText) {}
@@ -263,7 +263,7 @@ public final class AnswerComposer {
         String quoted = trim(text.toString());
         Evidence e = s.candidate().evidence();
         return new Point(quoted, u.kind().name().toLowerCase(Locale.ROOT), e.rank(), e.questionId(), e.answerId(), e.title(),
-                e.section(), e.sourceUrl(), e.sectionUrl(), Math.round(s.coverage() * 1000.0) / 1000.0);
+                e.section(), e.sourceUrl(), e.sectionUrl(), Math.round(s.coverage() * 1000.0) / 1000.0, e.source());
     }
 
     /** Keeps the answer short; a long list or code block is cut at a line boundary. */

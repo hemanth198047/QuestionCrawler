@@ -1,7 +1,7 @@
 import { BadgeCheck, CheckCircle2, ChevronDown, ExternalLink, HelpCircle, MessageSquareText, ShieldAlert, Target, ThumbsUp, User } from 'lucide-react'
 import { useState } from 'react'
 import { confirmResult, unconfirmResult } from '../api'
-import { sourceLabel } from '../lib/sources'
+import { sourceLabel, questionPath } from '../lib/sources'
 import { safeUrl } from '../lib/url'
 import { dateOnly, timeAgo } from '../lib/format'
 import type { Evidence } from '../types/api'
@@ -106,5 +106,5 @@ export function inPage(e: Evidence, query?: string): string {
   else if (e.section) p.set('section', e.section)
   if (query && query.trim()) p.set('q', query.trim())
   const qs = p.toString()
-  return `#/question/${encodeURIComponent(e.questionId)}${qs ? `?${qs}` : ''}`
+  return `${questionPath(e.source, e.questionId)}${qs ? `?${qs}` : ''}`
 }

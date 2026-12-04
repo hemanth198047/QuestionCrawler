@@ -8,6 +8,7 @@ import { AGE_STEPS, dateOnly, friendlyRule, timeAgo } from '../lib/format'
 import { go, useRemote } from '../lib/useRemote'
 import { useOverview } from '../components/OverviewContext'
 import { count, termsForKind, useSystemTerms, useTerms, type Terms } from '../lib/terms'
+import { questionPath } from '../lib/sources'
 
 /** Words when several kinds of source are shown together. */
 const MIXED: Terms = { item: 'item', items: 'items', Item: 'Item', Items: 'Items', hasAnswers: true, answer: 'answer', answers: 'answers', Answers: 'Answers', created: 'created', collect: 'Collect', pageLike: false }
@@ -73,7 +74,7 @@ function Browse({ selected }: { selected: string | null }) {
           {listing.data.questions.length === 0 ? <p className="muted" style={{ padding: '24px 0' }}>No {T.items} in this topic{age ? ' for that time range' : ''}.</p> : (
             <ul className="qlist">
               {listing.data.questions.map((q) => { const QT = termsOf(q.source); return (
-                <li key={`${q.source}:${q.id}`}><a href={`#/question/${encodeURIComponent(q.source + ':' + q.id)}`}>
+                <li key={`${q.source}:${q.id}`}><a href={questionPath(q.source, q.id)}>
                   <strong>{cleanTitle(q.title)}</strong>
                   <span className="muted small">{QT.Item} {QT.created} {timeAgo(q.createdAt)} · {dateOnly(q.createdAt)}{QT.hasAnswers ? ` · ${count(q.answerCount, QT.answer, QT.answers)}` : ''}{!current && sources.length > 1 ? ` · ${sources.find((x) => x.system === q.source)?.label ?? q.source}` : ''}</span>
                   <span className="row" style={{ gap: 6 }}>{!QT.pageLike && q.hasAcceptedAnswer && <Badge tone="ok">Accepted answer</Badge>}{!QT.pageLike && q.answerCount === 0 && <Badge tone="warn">Unanswered</Badge>}{q.status !== 'ACTIVE' && <Badge tone="warn">{q.status.toLowerCase().replace('_', ' ')}</Badge>}</span>
@@ -325,7 +326,7 @@ function DiscoverTopics() {
                 <p className="muted small">{t.description}</p>
                 <div className="topic-stats"><b>{t.size}</b> grouped · <b>{t.matches}</b> placed by the rules</div>
                 <div className="row" style={{ gap: 6 }}>{t.topTerms.slice(0, 6).map((w) => <Chip key={w}>{w}</Chip>)}{t.topTags.map((g) => <Chip key={g} active>tag: {g}</Chip>)}</div>
-                <div className="topic-samples">{t.samples.map((sm) => <a key={sm.id} href={`#/question/${encodeURIComponent(sm.id)}`}>{cleanTitle(sm.title)}</a>)}</div>
+                <div className="topic-samples">{t.samples.map((sm) => <a key={sm.id} href={questionPath(sm.source, sm.id)}>{cleanTitle(sm.title)}</a>)}</div>
                 <details className="small"><summary>Rules that will be used</summary>
                   <ul className="plainlist">{t.rules.map((r, n) => <li key={n}>{r.type === 'tag' ? `tag “${r.pattern}”` : `the word “${r.pattern}”`} <span className="muted">({r.weight} pts)</span></li>)}</ul></details>
               </Card>

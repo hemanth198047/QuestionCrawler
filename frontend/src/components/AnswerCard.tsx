@@ -1,6 +1,7 @@
 import { cleanTitle } from '../lib/cleanText'
 import { BookOpenCheck, ExternalLink, SearchX } from 'lucide-react'
 import { safeUrl } from '../lib/url'
+import { questionPath } from '../lib/sources'
 import type { DirectAnswer } from '../types/api'
 import { Badge, Card } from './ui'
 import { useTerms } from '../lib/terms'
@@ -35,7 +36,7 @@ export function AnswerCard({ answer, query }: { answer: DirectAnswer; query?: st
       <div className="stack-sm" style={{ marginTop: 14 }}>
         {answer.points.map((p, i) => {
           const original = safeUrl(p.sectionUrl ?? p.sourceUrl)
-          const inApp = `#/question/${encodeURIComponent(p.questionId)}?${new URLSearchParams([...(p.answerId ? [['answer', p.answerId]] : p.section ? [['section', p.section]] : []), ...(query ? [['q', query]] : [])]).toString()}`
+          const inApp = `${questionPath(p.source, p.questionId)}?${new URLSearchParams([...(p.answerId ? [['answer', p.answerId]] : p.section ? [['section', p.section]] : []), ...(query ? [['q', query]] : [])]).toString()}`
           return (
             <div key={i} className="answer-point">
               <blockquote style={{ margin: 0 }}><Markdown text={p.text} compact /></blockquote>

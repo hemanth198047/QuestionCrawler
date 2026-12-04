@@ -26,7 +26,7 @@ import java.util.regex.Pattern;
  */
 public final class TopicDiscovery {
 
-    public record Sample(String id, String title) {}
+    public record Sample(String id, String title, String source) {}
 
     public record Topic(String id, String name, String description, int size, int matches, List<String> topTerms, List<String> topTags,
                         List<Sample> samples, List<Taxonomy.Rule> rules) {}
@@ -163,7 +163,7 @@ public final class TopicDiscovery {
             final int cluster = c;
             List<Sample> samples = members.stream()
                     .sorted(Comparator.comparingDouble((Integer d) -> -cosine(idx[d], val[d], centroids[cluster])))
-                    .limit(3).map(d -> new Sample(docs.get(d).questionId(), docs.get(d).question().title())).toList();
+                    .limit(3).map(d -> new Sample(docs.get(d).questionId(), docs.get(d).question().title(), docs.get(d).sourceSystem())).toList();
             topics.add(new Topic(id, name, "Questions about " + humanList(surfaceTerms.stream().limit(3).toList()) + ". Found automatically from " + members.size() + " question(s).",
                     members.size(), 0, surfaceTerms, tags, samples, rules));
         }

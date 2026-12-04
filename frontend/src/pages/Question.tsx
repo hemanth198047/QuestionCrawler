@@ -94,7 +94,7 @@ function CategoryEditor({ view, onDone }: { view: ThreadView; onDone: () => void
   const [sel, setSel] = useState<string[]>(view.categories)
   const [busy, setBusy] = useState(false)
   if (cats.kind !== 'ok') return <Skeleton h={80} />
-  const id = view.thread.question!.id
+  const id = `${view.thread.sourceSystem}:${view.thread.question!.id}`
   return (
     <div className="stack-sm">
       <div className="row" style={{ gap: 6 }}>{cats.data.map((c) => (

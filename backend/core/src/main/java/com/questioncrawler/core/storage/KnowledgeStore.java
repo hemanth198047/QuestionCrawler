@@ -155,7 +155,10 @@ public final class KnowledgeStore {
         }
         List<ThreadRecord> matches = allThreads().stream().filter(t -> t.questionId().equals(idOrKey)).toList();
         if (matches.size() > 1) {
-            throw new StoreException("Question id '" + idOrKey + "' exists in several sources; use source:id.");
+            String where = matches.stream().map(ThreadRecord::sourceSystem).sorted().collect(java.util.stream.Collectors.joining(", "));
+            throw new StoreException("More than one source has an item numbered " + idOrKey + " (" + where
+                    + "), so it is not clear which one you mean. Open it from the search results instead, or type the source first, for example "
+                    + matches.get(0).key() + ".");
         }
         return matches.stream().findFirst();
     }

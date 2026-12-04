@@ -88,7 +88,7 @@ export interface Verification { by: string; at: string; note: string | null }
 export interface ConfirmedItem { source: string; questionId: string; title: string; url: string | null; verification: Verification }
 export interface AnswerPoint {
   text: string; kind: 'sentence' | 'list' | 'table' | 'code'; evidenceRank: number; questionId: string; answerId: string | null
-  title: string; section: string | null; sourceUrl: string | null; sectionUrl: string | null; match: number
+  title: string; section: string | null; sourceUrl: string | null; sectionUrl: string | null; match: number; source?: string | null
 }
 export interface DirectAnswer { status: 'FOUND' | 'NOT_FOUND'; confidence: 'NONE' | 'LOW' | 'MEDIUM' | 'HIGH'; intent: string; points: AnswerPoint[]; note: string }
 export interface SearchResponse {
@@ -128,7 +128,7 @@ export interface ApiDocsResult { ok: boolean; problem: string | null; catalog: A
 export interface SavedDocs { ok: boolean; problem: string | null; path: string | null; operations: number }
 
 // ---- topics discovered from the questions
-export interface DiscoveredTopic { id: string; name: string; description: string; size: number; matches: number; topTerms: string[]; topTags: string[]; samples: { id: string; title: string }[]; rules: Rule[] }
+export interface DiscoveredTopic { id: string; name: string; description: string; size: number; matches: number; topTerms: string[]; topTags: string[]; samples: { id: string; title: string; source?: string | null }[]; rules: Rule[] }
 export interface TopicProposal { topics: DiscoveredTopic[]; documents: number; unplaced: number; placedShare: number; method: string; notes: string[]; taxonomy: Taxonomy }
 export interface ApiProbe { reached: boolean; problem: string | null; url: string | null; status: number; contentType: string | null; characters: number; kind: string | null; summary: string | null; preview: string | null; hints: string[]; keySent: boolean; keyPlacement: string | null; authNeeded: string | null; wwwAuthenticate: string | null; tokenSent: boolean; suggestedPath: string | null; redirects: string[]; signInSystem: string | null }
 export interface TagHit { name: string; count: number }
